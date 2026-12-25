@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yavuz Selim Kara</title>
+<meta name="description" content="Computer engineering student at Istanbul Technical University. A planet-scale flight engine in C, a taste-matching engine in Rust, a 17-game mobile app and research on facial privacy.">
+<meta name="theme-color" content="#1d4078">
+<meta property="og:title" content="Yavuz Selim Kara, software engineer">
+<meta property="og:description" content="Graphics engines, recommenders and games, built from the maths up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ysk18.github.io/PersonalPortfolio/">
+<meta property="og:image" content="https://ysk18.github.io/PersonalPortfolio/assets/engine-cam-7.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d4078'/%3E%3Cpath d='M8 25L25 7M8 25L26 19' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/engine-cam-7.webp" as="image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<header class="hero">
+  <nav aria-label="Main">
+    <a class="name" href="#top">Yavuz Selim Kara</a>
+    <div>
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="https://github.com/Ysk18">GitHub</a>
+      <a href="https://www.linkedin.com/in/yavuz-selim-kara-382034252/">LinkedIn</a>
+    </div>
+  </nav>
+  <div class="pitch" id="top">
+    <h1>I build engines, from the maths up.</h1>
+    <p>I'm Yavuz, a computer engineering student at Istanbul Technical University, graduating in June 2027. I write flight simulators, recommenders and games, and I measure whether they work.</p>
+    <p class="go"><a class="btn" href="#work">See the projects</a></p>
+  </div>
+  <p class="credit">This picture is a frame from my own flight engine.</p>
+</header>
+
+<main id="work">
+
+<section class="engine" aria-labelledby="h-engine">
+  <div class="split">
+    <div>
+      <h2 id="h-engine">A whole planet you can fly over</h2>
+      <p class="tech">Terrain Engine. C11, OpenGL 4.3, GLSL. Solo project, in development.</p>
+    </div>
+    <div>
+      <p>A real-size Earth, 6,371 km in radius, that you can fly across in a Spitfire or leave behind for space. There is no game engine underneath: the renderer and the flight physics are part of the project.</p>
+      <ul>
+        <li>Terrain detail is tessellated on the GPU and follows the camera, from grass blades to the horizon.</li>
+        <li>The world's origin moves with the aircraft, so 32-bit floats stay precise 20,000 km from the start.</li>
+        <li>Sun, moon, seasons and live weather come from the place and time you fly in.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="shots">
+    <figure class="wide"><img src="assets/engine-planet-30km.webp" width="1200" height="800" loading="lazy" alt="Curved horizon with clouds and coastline seen from 30 kilometres up"><figcaption>30 km up</figcaption></figure>
+    <figure><img src="assets/engine-cockpit.webp" width="1200" height="800" loading="lazy" alt="Cockpit view with engine, attitude and map displays"><figcaption>Cockpit with working instruments</figcaption></figure>
+    <figure><img src="assets/engine-time-sunset.webp" width="1200" height="800" loading="lazy" alt="Red clouds over a low sun"><figcaption>Sunset</figcaption></figure>
+    <figure><img src="assets/engine-tree-close.webp" width="1200" height="800" loading="lazy" alt="Pine trees against a blue sky"><figcaption>Forest at ground level</figcaption></figure>
+    <figure><img src="assets/engine-weather-snow.webp" width="1200" height="800" loading="lazy" alt="Aircraft seen from behind in falling snow"><figcaption>Snowfall</figcaption></figure>
+  </div>
+</section>
+
+<section class="solaris" aria-labelledby="h-solaris">
+  <div class="split">
+    <div>
+      <h2 id="h-solaris">Solaris finds the people who watch films like you</h2>
+      <p class="tech">Rust, PostgreSQL, React, Flutter. Team project; the taste-matching engine is my part.</p>
+    </div>
+    <div>
+      <p>A social film platform for web and mobile. You keep a film diary, meet your "film twins", chat in rooms and vote on what to watch together.</p>
+      <p>I own the recommender: it turns everyone's star ratings into taste vectors, then finds twins, suggests films and picks candidates for a group's Movie Night.</p>
+    </div>
+  </div>
+
+  <div class="screens">
+    <img src="assets/solaris-twins.webp" width="1440" height="900" loading="lazy" alt="Solaris web app: film twins with match percentages of 62, 39, 20 and 19">
+    <img class="phone" src="assets/solaris-phone.webp" width="780" height="1688" loading="lazy" alt="The film twins list on a phone">
+  </div>
+  <div class="screens two">
+    <img src="assets/solaris-nights.webp" width="1440" height="900" loading="lazy" alt="Movie Nights in a room, one still open for voting">
+    <img src="assets/solaris-diary.webp" width="1440" height="900" loading="lazy" alt="A film diary grouped by month with star ratings">
+  </div>
+  <p class="small">Screens from the running app with demo accounts.</p>
+
+  <div class="demo" id="taste">
+    <h3>How it works: similar taste is a small angle</h3>
+    <p class="lead">Each person becomes an arrow. The closer two arrows point, the better the match. Change your ratings and watch your arrow turn.</p>
+    <div class="lab">
+      <div>
+        <div id="films" role="group" aria-label="Your ratings"></div>
+        <div class="tools"><button id="play" type="button">Pause</button><button id="flip" type="button">Flip my taste</button></div>
+      </div>
+      <div class="plot">
+        <svg id="plane" viewBox="-170 -150 340 300" role="img" aria-label="Taste vectors of you and five other people"></svg>
+        <p id="result"></p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>Remove the mood.</b> Your average is subtracted, so a harsh critic and a generous one can be compared.</li>
+      <li><b>Find the directions.</b> SVD compresses the whole ratings table into a few directions of taste.</li>
+      <li><b>Measure the angle.</b> The cosine of the angle between two people is their match.</li>
+    </ol>
+    <p class="small">This demo computes a real SVD in your browser on made-up ratings, and keeps 2 directions so it can be drawn. Solaris keeps 20.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>1.4 ms</dt><dd>to list your twins among 100,000 synthetic users</dd></div>
+    <div><dt>8.1 s</dt><dd>to fit the model for 100,000 users and 1,000 films</dd></div>
+    <div><dt>0.726</dt><dd>mean error in stars on MovieLens 100k; guessing each user's average gives 0.835</dd></div>
+  </dl>
+</section>
+
+<section class="games" aria-labelledby="h-games">
+  <div class="split">
+    <div>
+      <h2 id="h-games">Seventeen games, one phone on the table</h2>
+      <p class="tech">Zeka Kapışması (Mind Games). Flutter, C. Made under my studio, Yeseka Games. Preparing for Google Play.</p>
+    </div>
+    <div>
+      <p>From Mangala and Go to air hockey. Play a bot, a friend across the table, or up to eight phones on the same Wi-Fi with no internet server.</p>
+      <ul>
+        <li>Board-game bots search with minimax and alpha-beta in native C, over six levels.</li>
+        <li>Real-time games predict the other phone's physics to hide network delay.</li>
+      </ul>
+      <p class="go"><a class="btn" href="https://yesekagames.com/en/">Visit yesekagames.com</a></p>
+    </div>
+  </div>
+  <div class="clips">
+    <figure><video src="assets/game-connect3d.mp4" poster="assets/game-connect3d.webp" width="840" height="840" muted loop playsinline preload="none" aria-label="3D Four in a Row being played"></video><figcaption>3D Four in a Row</figcaption></figure>
+    <figure><video src="assets/game-mangala.mp4" poster="assets/game-mangala.webp" width="840" height="840" muted loop playsinline preload="none" aria-label="Mangala being played"></video><figcaption>Mangala</figcaption></figure>
+    <figure><video src="assets/game-corridor.mp4" poster="assets/game-corridor.webp" width="840" height="840" muted loop playsinline preload="none" aria-label="Wall Race being played"></video><figcaption>Wall Race</figcaption></figure>
+    <figure><video src="assets/game-carrom.mp4" poster="assets/game-carrom.webp" width="840" height="840" muted loop playsinline preload="none" aria-label="Puck Arena being played"></video><figcaption>Puck Arena</figcaption></figure>
+  </div>
+</section>
+
+<section class="thesis" aria-labelledby="h-thesis">
+  <div class="split">
+    <div>
+      <h2 id="h-thesis">Can an expression stay readable but anonymous?</h2>
+      <p class="tech">Graduation project, in progress. PyTorch, MediaPipe.</p>
+    </div>
+    <div>
+      <p>I'm researching privacy in facial-expression analysis: how much facial-expression data can reveal about who a person is, and how to remove that identity while keeping the emotion readable.</p>
+    </div>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="h-more">
+  <h2 id="h-more">More work</h2>
+  <ul class="list">
+    <li><h3>Logistics network optimisation</h3><p>TEKNOFEST and Hepsiburada finalist, top 10 of 500 teams. Demand forecasts and truck routes with Adaptive Large Neighborhood Search, in a team of four.</p></li>
+    <li><h3>3D plane simulation</h3><p>The predecessor of Terrain Engine, built at HAVELSAN in C and OpenGL ES 2.0 with heightmap terrain and an autopilot.</p></li>
+    <li><h3><a href="https://github.com/Ysk18/Connect4Bot">Connect 4 bot</a></h3><p>A terminal game in C whose bot picks its moves from a game tree.</p></li>
+    <li><h3><a href="https://github.com/Ysk18/BasicCPU">Basic CPU</a></h3><p>Registers, ALU and memory in Verilog, running instructions in sequence.</p></li>
+    <li><h3><a href="https://github.com/Ysk18/Film_Recommender">Film recommender</a></h3><p>The Python and NumPy prototype that grew into the Solaris engine.</p></li>
+    <li><h3><a href="Portfolio/MemoryGame.html">Memory game</a></h3><p>My first web project. Remember five cards and spell a name; it plays in the browser.</p></li>
+  </ul>
+</section>
+
+<section class="exp" id="experience" aria-labelledby="h-exp">
+  <div class="who">
+    <img src="assets/portrait.webp" width="560" height="560" loading="lazy" alt="Yavuz Selim Kara">
+    <h2 id="h-exp">Experience</h2>
+    <p>I'm from Konya and live in Istanbul. Away from the keyboard I play table tennis, basketball and volleyball.</p>
+  </div>
+  <ul class="jobs">
+    <li><h3>HAVELSAN</h3><p class="when">Candidate software engineer, Nov 2025 to Oct 2026</p><p>Built a configurable test environment in C and OpenGL ES 2.0 test suites that check rendering against system requirements.</p></li>
+    <li><h3>ASELSAN</h3><p class="when">Software engineering intern, Aug to Sep 2025</p><p>Built an API testing platform in Node.js that reads OpenAPI files, with OAuth2 and OpenID Connect sign-in.</p></li>
+    <li><h3>HAVELSAN</h3><p class="when">Software engineering intern, Jul to Aug 2025</p><p>Wrote the 3D plane simulation and test cases for OpenGL ES 2.0 and GLSL functions.</p></li>
+    <li><h3>Istanbul Technical University</h3><p class="when">BSc Computer Engineering, graduating June 2027</p><p>GPA 3.60 of 4.00. Ranked 510th in Türkiye's 2022 university entrance exam.</p></li>
+    <li><h3>Competitive programming</h3><p class="when">ACM student club AlgoTeam, since July 2024</p><p>I compete in C++ and help write and test contest problems. Finished 2nd in the inzva algorithm programme in 2023.</p></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <h2>Let's talk about what you're building.</h2>
+  <p class="go"><a class="btn" href="https://www.linkedin.com/in/yavuz-selim-kara-382034252/">Message me on LinkedIn</a><a class="btn line" href="https://github.com/Ysk18">Read my code on GitHub</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -37,4 +37,4 @@ W3Schools website was used to look at CSS tools.
 
 
 ## Personal Portfolio includes Memory Game Link
-[Personal Portfolio with Game](https://ysk18.github.io/PersonalPortfolio/Portfolio/TermProject.html)
+[Personal Portfolio with Game](https://ysk18.github.io/PersonalPortfolio/)
