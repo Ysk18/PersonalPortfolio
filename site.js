@@ -1,15 +1,5 @@
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Game clips play only while they are on screen. */
-{
-  const watch = new IntersectionObserver(entries => {
-    for (const e of entries) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();
-  }, { threshold: 0.4 });
-  for (const v of document.querySelectorAll('video')) {
-    if (still) v.controls = true; else watch.observe(v);
-  }
-}
-
 /* Taste matching: centre each person's ratings, SVD, keep 2 directions, compare angles. */
 {
   const films = ['Parasite', 'Moonlight', 'In the Mood for Love', 'Interstellar', 'Mad Max: Fury Road', 'John Wick'];
