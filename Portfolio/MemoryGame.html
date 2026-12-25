@@ -4,14 +4,20 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="preload" href="Background2.jpg" as="image">
+	<link rel="preload" href="Background2.webp" as="image" fetchpriority="high">
 	<title>Memory Game</title>
 	<style>
+		html {
+			min-height: 100%;
+		}
+
 		body {
 			margin-top: 20px;
-			background-color: lightcyan;
-			background-image: url("Background2.jpg");
+			background-color: #504c7f;
+			/* The inline 32px copy shows at once, until the full picture arrives. */
+			background-image: url("Background2.webp"), url("data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBACdASogABEAPtFYo0uoJSMhsAgBABoJQBXhhDVXGf7TYrXezp7cAAD+8Q7UYZh8q72BRGhQdLDt2AAv9pxmEEzVcYn8ql/UryVVkfMOAk0rR0JuHpp2Cs5J89xfgElWT+prTd16yC2umYFHPKFl1SYr0AIM0AAAAA==");
 			background-size: cover;
+			background-position: center;
 		}
 
 		#rules {
@@ -19,7 +25,7 @@
 			font-family: sans-serif;
 			font-size: 20px;
 			color: lightblue;
-			text-shadow: 1px 1px 1px black;
+			text-shadow: 0 0 3px black, 0 0 6px black, 0 0 12px black, 0 0 18px black;
 		}
 
 		h1 {
@@ -172,7 +178,7 @@
 </head>
 
 <body>
-	<a id="homepagetext" href="TermProject.html">Home Page</a>
+	<a id="homepagetext" href="../">Home Page</a>
 	<div id="all">
 		<h1> Memory Game </h1>
 

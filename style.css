@@ -2,7 +2,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
-img,video{display:block;max-width:100%;height:auto}
+img{display:block;max-width:100%;height:auto}
 h1,h2,h3{margin:0;line-height:1.06;font-weight:750;text-wrap:balance}
 h1,h2{font-stretch:112%;letter-spacing:-.02em}
 h1{font-size:clamp(38px,5.4vw,72px)}
@@ -74,8 +74,6 @@ nav a:hover{text-decoration:underline}
 .facts dd{margin:6px 0 0;max-width:32ch}
 
 .games{background:#143a2a;color:#fff}
-.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
-.clips video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#0d281d}
 
 .thesis{background:#ffc928}
 
@@ -95,7 +93,7 @@ footer .go{max-width:1240px;margin-inline:auto}
 
 @media(max-width:900px){
   .split,.lab,.exp{grid-template-columns:minmax(0,1fr)}
-  .shots,.clips,.list{grid-template-columns:1fr 1fr}
+  .shots,.list{grid-template-columns:1fr 1fr}
   .hero{min-height:0}
   .hero::before{inset:auto 0 0 0;width:100%;height:54%;background-size:cover;background-position:50% 40%;-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}
   .pitch{margin:0;padding:24px 0 max(74vw,270px);max-width:600px}
@@ -105,7 +103,7 @@ footer .go{max-width:1240px;margin-inline:auto}
   .screens{grid-template-columns:minmax(0,1fr)}
   .screens .phone{width:62%;margin:auto}
   .shots .wide img{aspect-ratio:3/2}
-  .shots,.clips{gap:14px 12px}
+  .shots{gap:14px 12px}
   .plot text{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
